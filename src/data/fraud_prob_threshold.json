@@ -1,0 +1,5 @@
+{
+  "threshold": 0.4824380576610565,
+  "target_recall": 0.8,
+  "precision_at_threshold": 0.2833333333333333
+}

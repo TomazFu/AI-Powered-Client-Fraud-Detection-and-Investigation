@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    
+    <style>
+    @font-face {
+        font-family: "Inter";
+        src: url("src/fonts/Inter-Regular.ttf");
+    }
+    @font-face {
+        font-family: "Inter";
+        src: url("src/fonts/Inter-Bold.ttf");
+        font-weight: bold;
+    }
+
+
+    @page { size: A4; margin: 2.5cm; }
+    
+
+    body { 
+        font-family: "Inter", Helvetica, sans-serif; 
+        font-size: 11pt; 
+        line-height: 1.4; 
+    }
+
+    .header { font-weight: bold; margin-bottom: 20px; }
+    .subject { font-weight: bold; margin-top: 15px; margin-bottom: 15px; text-decoration: underline; }
+    
+
+    .section-title { 
+        font-weight: bold; 
+        margin-top: 15px; 
+        margin-bottom: 5px; 
+        text-transform: uppercase;
+        page-break-after: avoid; 
+    }
+
+    .meta-info { margin-bottom: 15px; }
+    ul { margin-top: 0; padding-left: 20px; }
+    
+
+    li { margin-bottom: 2px; page-break-inside: avoid; }
+    
+    .keep-together {
+        page-break-inside: avoid;
+    }
+    
+    .signature { margin-top: 40px; }
+</style>
+</head>
+<body>
+    <div class="header">
+        DERIV GROUP<br>Compliance & Financial Crime Unit<br><br>
+        Date: {{ date_str }}<br>Case Reference: {{ case.case_id }}<br>User ID: {{ case.user_id }}
+    </div>
+
+    <div class="subject">SUBJECT: Suspicious Activity Investigation Report</div>
+
+    <p>Dear Compliance Officer,</p>
+    <p>Following an automated and manual risk assessment, the above-mentioned account has been flagged for potential suspicious activity.</p>
+
+    <div class="meta-info">
+        The account is classified as <strong>{{ case.risk_level }}</strong> risk with a score of {{ case.risk_score }}.<br>
+        Declared income: RM{{ case.profile.declared_income }}<br>
+        Account age: {{ case.profile.account_age_days }} days.<br><br>
+        Total Deposit: RM{{ case.activity.total_deposit }}<br>
+        Total Withdrawal: RM{{ case.activity.total_withdrawal }}<br>
+        IP / Country: {{ case.access.country }}
+    </div>
+
+    {% if ai_note_html %}
+    <div class="keep-together">
+        <div class="section-title">AI INVESTIGATOR NOTE:</div>
+        <div>{{ ai_note_html | safe }}</div>
+    </div> {% endif %}
+
+    <div class="keep-together">
+        <div class="section-title">FLAGGED RISK INDICATORS:</div>
+        <ul>
+            {% for flag in case.flags %}<li>{{ flag }}</li>{% endfor %}
+        </ul>
+    </div>
+
+    <div class="keep-together">
+        <div class="section-title">TIMELINE OF EVENTS:</div>
+        <ul>
+            {% for item in merged_timeline %}<li>{{ item.time_str }} - {{ item.label }}</li>{% endfor %}
+        </ul>
+    </div>
+
+    {% if linked_accounts %}
+    <div class="keep-together">
+        <div class="section-title">LINKED ACCOUNTS (shared device):</div>
+        <ul>
+            {% for acc in linked_accounts %}<li>{{ acc.user_id }} ({{ acc.reason }}): {{ acc.artifact }}</li>{% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="keep-together">
+        <div class="section-title">RECOMMENDATION:</div>
+        <div>{{ recommendation_html | safe }}</div>
+    </div>
+
+    <div class="signature">
+        Sincerely,<br><br><br>AI Sentinel<br>Deriv Compliance Unit
+    </div>
+</body>
+</html>

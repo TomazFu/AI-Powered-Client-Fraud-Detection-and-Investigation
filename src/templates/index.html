@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prioritized Alerts — Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header tech-header">
+            <div class="brand-container">
+                <div class="title-row">
+                    <h1>Fraud Alerts Dashboard</h1>
+                    <div class="status-badge">
+                        <span class="pulse-dot"></span> System Online
+                    </div>
+                </div>
+                <div class="tech-subtitle">AI-Powered Risk Analysis Engine</div>
+            </div>
+        </header>
+
+        <div class="header-parent">
+                <div class="header-child">
+                    <div class="header-title">
+                        Total cases:
+                    </div>
+                    <div class="header-cont">
+                        <strong>{{ metadata.total_cases }}</strong>
+                    </div>
+                </div>
+                <div class="header-child">
+                    <div class="header-title">
+                        Flagged events:
+                    </div>
+                    <div class="header-cont">
+                        <strong>{{ metadata.total_flagged_events }}</strong>
+                    </div>
+                </div>
+                <div class="header-child">
+                    <div class="header-title">
+                        Critical:
+                    </div>
+                    <div class="header-cont">
+                        <strong>{{ metadata.priority_breakdown.get('critical', 0) }}</strong>
+                    </div>
+                </div>
+                <div class="header-child">
+                    <div class="header-title">
+                        High:
+                    </div>
+                    <div class="header-cont">
+                        <strong>{{ metadata.priority_breakdown.get('high', 0) }}</strong>
+                    </div>
+                </div>
+            </div>
+
+        <div class="card">
+            {% if feedback_summary %}
+            <p class="feedback-summary">{{ feedback_summary }}</p>
+            {% endif %}
+
+            <section class="alert-list">
+                <table>
+                    <thead class="thead-index">
+                        <tr class="no-need-hover">
+                            <th>No.</th>
+                            <th>Case ID</th>
+                            <th>User ID</th>
+                            <th>Events</th>
+                            <th>Amount at risk</th>
+                            <th>Alert Rank</th>
+                            <th>Risk</th>
+                            <th>AI Insight Snippet</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in cases %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ c.case_id }}</td>
+                            <td>{{ c.user_id }}</td>
+                            <td>{{ c.event_count or 0 }}</td>
+                            <td>RM {{ "{:,.2f}".format(c.amount_at_risk or 0) }}</td>
+                            <td><span class="badge {{ c.priority }}">{{ c.priority|upper }}</span></td>
+                            <td>{{ c.risk_score }}</td>
+                            <td class="ai-snippet">{{ c.explanation or '—' }}</td>
+                            <td class="action-col"><a href="{{ url_for('get_report', case_id=c.case_id) }}" class="btn-viewreport">View report</a></td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9">No cases. Run detection to analyze the event stream.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <p style="margin-top: 1.5rem;">
+                <a href="{{ url_for('refresh_alerts') }}" class="dashboard">Refresh alerts</a>
+            </p>
+        </div>
+    </div>
+
+    {%  include 'chatbot_widget.html' %}
+</body>
+</html>

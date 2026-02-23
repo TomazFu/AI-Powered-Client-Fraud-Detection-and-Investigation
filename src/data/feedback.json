@@ -1,0 +1,50 @@
+{
+  "CASE_U00047": {
+    "case_id": "CASE_U00047",
+    "case_result": "Fraud Confirmed",
+    "investigator_feedback": "CASE_U00047 update",
+    "timestamp": "14-02-2026 17:30:17"
+  },
+  "CASE_U00018": {
+    "case_id": "CASE_U00018",
+    "case_result": "Not Fraud",
+    "investigator_feedback": "is this banana?",
+    "timestamp": "14-02-2026 22:30:24"
+  },
+  "CASE_U00003": {
+    "case_id": "CASE_U00003",
+    "case_result": "Fraud Confirmed",
+    "investigator_feedback": "confirmmmmm",
+    "timestamp": "14-02-2026 18:05:59"
+  },
+  "CASE_U00015": {
+    "case_id": "CASE_U00015",
+    "case_result": "Requires Further Review",
+    "investigator_feedback": "                    ",
+    "timestamp": "14-02-2026 15:37:02"
+  },
+  "CASE_U00006": {
+    "case_id": "CASE_U00006",
+    "case_result": "Fraud Confirmed",
+    "investigator_feedback": "it is fraud!",
+    "timestamp": "14-02-2026 15:43:11"
+  },
+  "CASE_U00019": {
+    "case_id": "CASE_U00019",
+    "case_result": "Not Fraud",
+    "investigator_feedback": "CASE_U00019 uu2",
+    "timestamp": "14-02-2026 17:39:03"
+  },
+  "CASE_U00026": {
+    "case_id": "CASE_U00026",
+    "case_result": "Not Fraud",
+    "investigator_feedback": "fwafffffffffff",
+    "timestamp": "14-02-2026 20:29:19"
+  },
+  "CASE_U00023": {
+    "case_id": "CASE_U00023",
+    "case_result": "Fraud Confirmed",
+    "investigator_feedback": "Case: CASE_U00023",
+    "timestamp": "14-02-2026 20:29:40"
+  }
+}
